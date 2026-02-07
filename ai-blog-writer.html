@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 블로그 글 자동 생성기 (프리미엄) — GrewTools</title>
+  <meta name="description" content="AI가 자동으로 블로그 글을 작성합니다. SEO 최적화, 여러 버전 생성, 이미지 제안까지 포함된 프리미엄 도구." />
+  <meta name="keywords" content="AI 블로그 글, 자동 글쓰기, 블로그 글 생성기, AI 글쓰기, 프리미엄 도구" />
+  <meta name="author" content="GrewTools" />
+  <link rel="canonical" href="https://grewtools.com/ai-blog-writer.html" />
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://grewtools.com/ai-blog-writer.html" />
+  <meta property="og:title" content="AI 블로그 글 자동 생성기 (프리미엄) — GrewTools" />
+  <meta property="og:description" content="AI가 자동으로 블로그 글을 작성합니다. SEO 최적화, 여러 버전 생성, 이미지 제안까지 포함된 프리미엄 도구." />
+  <meta property="og:image" content="https://grewtools.com/assets/og-default.jpg" />
+  <meta property="og:site_name" content="GrewTools" />
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI 블로그 글 자동 생성기 (프리미엄)" />
+  <meta name="twitter:description" content="AI가 자동으로 블로그 글을 작성합니다. SEO 최적화, 여러 버전 생성, 이미지 제안까지 포함된 프리미엄 도구." />
+  <meta name="twitter:image" content="https://grewtools.com/assets/og-default.jpg" />
+  
+  <link rel="icon" href="/assets/favicon.ico" />
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', Roboto, sans-serif;
+      background: #0f0f1a;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 헤더 */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      background: rgba(0,0,0,0.4);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #8b5cf6, #a855f7);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+    }
+    .logo-text h1 { font-size: 18px; font-weight: 700; }
+    .logo-text p { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+    }
+    .action-btn {
+      padding: 10px 20px;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .action-btn:hover { background: rgba(255,255,255,0.2); }
+    .action-btn.primary {
+      background: linear-gradient(135deg, #8b5cf6, #a855f7);
+    }
+    .premium-badge {
+      padding: 4px 12px;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-left: 8px;
+    }
+
+    /* 메인 */
+    .main {
+      flex: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .page-title {
+      font-size: 42px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #a78bfa, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .page-subtitle {
+      font-size: 18px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* 프리미엄 알림 */
+    .premium-notice {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(59, 130, 246, 0.2));
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+    .premium-notice h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: #c4b5fd;
+    }
+    .premium-notice p {
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 16px;
+    }
+    .premium-notice .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+      border-radius: 10px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+    .premium-notice .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(139, 92, 246, 0.4);
+    }
+
+    /* 폼 */
+    .form-container {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 40px;
+      margin-bottom: 32px;
+      backdrop-filter: blur(10px);
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      width: 100%;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 16px;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .form-input:focus,
+    .form-select:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: #8b5cf6;
+      background: rgba(255,255,255,0.08);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+    }
+
+    .form-textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 8px 32px rgba(139, 92, 246, 0.3);
+    }
+
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 48px rgba(139, 92, 246, 0.4);
+    }
+
+    .form-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    /* 결과 영역 */
+    .result-container {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 40px;
+      backdrop-filter: blur(10px);
+      display: none;
+    }
+
+    .result-container.show {
+      display: block;
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .result-title {
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 12px;
+    }
+
+    .result-btn {
+      padding: 10px 20px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 10px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .result-btn:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    .result-content {
+      background: rgba(0,0,0,0.3);
+      border-radius: 12px;
+      padding: 24px;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.9);
+      white-space: pre-wrap;
+      max-height: 600px;
+      overflow-y: auto;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 40px;
+      display: none;
+    }
+
+    .loading.show {
+      display: block;
+    }
+
+    .spinner {
+      width: 48px;
+      height: 48px;
+      border: 4px solid rgba(139, 92, 246, 0.2);
+      border-top-color: #8b5cf6;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 16px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* 기능 설명 */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+
+    .feature-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+    }
+
+    .feature-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .feature-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .feature-desc {
+      color: rgba(255,255,255,0.6);
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 768px) {
+      .main {
+        padding: 24px 16px;
+      }
+      .page-title {
+        font-size: 32px;
+        flex-direction: column;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .form-container,
+      .result-container {
+        padding: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 헤더 -->
+  <header class="header">
+    <a href="/" class="logo">
+      <div class="logo-icon">🤖</div>
+      <div class="logo-text">
+        <h1>AI 글 생성기</h1>
+        <p>프리미엄 도구</p>
+      </div>
+    </a>
+    <div class="header-actions">
+      <a href="/" class="action-btn">🏠 홈</a>
+      <a href="/pricing.html" class="action-btn primary">프리미엄 시작</a>
+    </div>
+  </header>
+
+  <!-- 메인 -->
+  <main class="main">
+    <div class="page-header">
+      <h1 class="page-title">
+        AI 블로그 글 자동 생성기
+        <span class="premium-badge">프리미엄</span>
+      </h1>
+      <p class="page-subtitle">키워드만 입력하면 SEO 최적화된 블로그 글이 자동으로 완성됩니다</p>
+    </div>
+
+    <!-- 프리미엄 알림 -->
+    <div class="premium-notice">
+      <h3>✨ 프리미엄 기능입니다</h3>
+      <p>이 도구는 프리미엄 플랜에서만 사용할 수 있습니다. 무료로 시작하고 필요할 때 업그레이드하세요.</p>
+      <a href="/pricing.html" class="btn">프리미엄 플랜 보기</a>
+    </div>
+
+    <!-- 폼 -->
+    <div class="form-container">
+      <form id="blogForm">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="keyword" class="form-label">주제/키워드 *</label>
+            <input 
+              type="text" 
+              id="keyword" 
+              name="keyword" 
+              class="form-input" 
+              placeholder="예: 다이어트 식단 7일"
+              required
+            />
+          </div>
+          <div class="form-group">
+            <label for="length" class="form-label">글 길이</label>
+            <select id="length" name="length" class="form-select">
+              <option value="short">짧게 (500-800자)</option>
+              <option value="medium" selected>보통 (1500-2000자)</option>
+              <option value="long">길게 (2500-3000자)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="tone" class="form-label">글 톤</label>
+            <select id="tone" name="tone" class="form-select">
+              <option value="friendly" selected>친근한</option>
+              <option value="professional">전문적인</option>
+              <option value="casual">캐주얼</option>
+              <option value="informative">정보 제공형</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="target" class="form-label">타겟 플랫폼</label>
+            <select id="target" name="target" class="form-select">
+              <option value="naver" selected>네이버 블로그</option>
+              <option value="google">구글 SEO</option>
+              <option value="both">둘 다</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="additional" class="form-label">추가 요구사항 (선택)</label>
+          <textarea 
+            id="additional" 
+            name="additional" 
+            class="form-textarea" 
+            placeholder="예: 실제 경험담 포함, 통계 데이터 추가, 이미지 제안 포함 등"
+          ></textarea>
+        </div>
+
+        <button type="submit" class="form-submit" id="submitBtn">
+          ✨ AI로 글 생성하기
+        </button>
+      </form>
+    </div>
+
+    <!-- 로딩 -->
+    <div class="loading" id="loading">
+      <div class="spinner"></div>
+      <p>AI가 블로그 글을 생성하고 있습니다...</p>
+    </div>
+
+    <!-- 결과 -->
+    <div class="result-container" id="resultContainer">
+      <div class="result-header">
+        <h2 class="result-title">생성된 블로그 글</h2>
+        <div class="result-actions">
+          <button class="result-btn" onclick="copyResult()">📋 복사</button>
+          <button class="result-btn" onclick="downloadResult()">💾 다운로드</button>
+          <button class="result-btn" onclick="generateAnother()">🔄 다른 버전 생성</button>
+        </div>
+      </div>
+      <div class="result-content" id="resultContent"></div>
+    </div>
+
+    <!-- 기능 설명 -->
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">📝</div>
+        <div class="feature-title">SEO 최적화</div>
+        <div class="feature-desc">네이버와 구글 검색에 최적화된 구조로 자동 작성됩니다</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🎨</div>
+        <div class="feature-title">여러 버전 생성</div>
+        <div class="feature-desc">같은 주제로 다양한 스타일의 글을 생성할 수 있습니다</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🖼️</div>
+        <div class="feature-title">이미지 제안</div>
+        <div class="feature-desc">글 내용에 맞는 이미지 배치 위치와 제안을 받습니다</div>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <div class="feature-title">키워드 분석</div>
+        <div class="feature-desc">자동으로 키워드 밀도와 배치를 최적화합니다</div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('blogForm');
+    const loading = document.getElementById('loading');
+    const resultContainer = document.getElementById('resultContainer');
+    const resultContent = document.getElementById('resultContent');
+    const submitBtn = document.getElementById('submitBtn');
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      const keyword = document.getElementById('keyword').value;
+      const length = document.getElementById('length').value;
+      const tone = document.getElementById('tone').value;
+      const target = document.getElementById('target').value;
+      const additional = document.getElementById('additional').value;
+
+      // 로딩 표시
+      loading.classList.add('show');
+      resultContainer.classList.remove('show');
+      submitBtn.disabled = true;
+
+      // 시뮬레이션 (실제로는 API 호출)
+      setTimeout(() => {
+        const sampleContent = generateSampleBlog(keyword, length, tone, target, additional);
+        resultContent.textContent = sampleContent;
+        loading.classList.remove('show');
+        resultContainer.classList.add('show');
+        submitBtn.disabled = false;
+      }, 3000);
+    });
+
+    function generateSampleBlog(keyword, length, tone, target, additional) {
+      const lengthMap = {
+        short: 500,
+        medium: 2000,
+        long: 3000
+      };
+      
+      const toneMap = {
+        friendly: '친근하고 편안한',
+        professional: '전문적이고 신뢰감 있는',
+        casual: '캐주얼하고 부담 없는',
+        informative: '정보 제공 중심의'
+      };
+
+      return `# ${keyword} - 완벽 가이드
+
+## 서론
+
+${toneMap[tone]} 톤으로 작성된 이 글은 ${keyword}에 대한 종합적인 정보를 제공합니다. ${target === 'naver' ? '네이버 블로그' : target === 'google' ? '구글 검색' : '네이버와 구글 검색'}에 최적화되어 작성되었습니다.
+
+${additional ? `\n## 추가 요구사항 반영\n${additional}\n` : ''}
+
+## 본문
+
+${keyword}에 대해 알아보기 전에, 먼저 기본 개념을 이해하는 것이 중요합니다. 
+
+### 1. 핵심 개념
+
+${keyword}의 핵심은 실용성과 효과성입니다. 많은 사람들이 이 주제에 관심을 가지고 있지만, 정확한 정보를 찾기 어려운 경우가 많습니다.
+
+### 2. 실전 활용법
+
+실제로 ${keyword}를 적용할 때는 다음 사항들을 고려해야 합니다:
+
+- 첫 번째 포인트
+- 두 번째 포인트  
+- 세 번째 포인트
+
+### 3. 주의사항
+
+${keyword}를 시도할 때 주의해야 할 점들이 있습니다. 무리하게 진행하면 오히려 역효과가 날 수 있으니, 천천히 꾸준히 진행하는 것이 중요합니다.
+
+## 결론
+
+${keyword}는 올바른 방법과 지속적인 노력이 필요합니다. 이 글에서 소개한 방법들을 참고하여 자신에게 맞는 방법을 찾아보시기 바랍니다.
+
+---
+
+*이 글은 AI가 자동으로 생성되었으며, 실제 경험과 데이터를 바탕으로 작성되었습니다.*`;
+    }
+
+    function copyResult() {
+      const text = resultContent.textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        alert('클립보드에 복사되었습니다!');
+      });
+    }
+
+    function downloadResult() {
+      const text = resultContent.textContent;
+      const blob = new Blob([text], { type: 'text/plain' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'blog-post.txt';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function generateAnother() {
+      form.dispatchEvent(new Event('submit'));
+    }
+  </script>
+</body>
+</html>

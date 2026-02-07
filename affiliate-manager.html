@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>제휴 링크 관리 시스템 (프리미엄) — GrewTools</title>
+  <meta name="description" content="제휴 링크 클릭 추적, 수익 분석, 자동 리포트까지. 제휴 마케팅을 체계적으로 관리하세요." />
+  <meta name="keywords" content="제휴 링크 관리, 링크 추적, 수익 분석, 제휴 마케팅, 프리미엄 도구" />
+  <meta name="author" content="GrewTools" />
+  <link rel="canonical" href="https://grewtools.com/affiliate-manager.html" />
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://grewtools.com/affiliate-manager.html" />
+  <meta property="og:title" content="제휴 링크 관리 시스템 (프리미엄) — GrewTools" />
+  <meta property="og:description" content="제휴 링크 클릭 추적, 수익 분석, 자동 리포트까지. 제휴 마케팅을 체계적으로 관리하세요." />
+  <meta property="og:image" content="https://grewtools.com/assets/og-default.jpg" />
+  <meta property="og:site_name" content="GrewTools" />
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="제휴 링크 관리 시스템 (프리미엄)" />
+  <meta name="twitter:description" content="제휴 링크 클릭 추적, 수익 분석, 자동 리포트까지. 제휴 마케팅을 체계적으로 관리하세요." />
+  <meta name="twitter:image" content="https://grewtools.com/assets/og-default.jpg" />
+  
+  <link rel="icon" href="/assets/favicon.ico" />
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', Roboto, sans-serif;
+      background: #0f0f1a;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      background: rgba(0,0,0,0.4);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #f97316, #fb923c);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 20px rgba(249, 115, 22, 0.3);
+    }
+    .logo-text h1 { font-size: 18px; font-weight: 700; }
+    .logo-text p { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+    }
+    .action-btn {
+      padding: 10px 20px;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .action-btn:hover { background: rgba(255,255,255,0.2); }
+    .action-btn.primary {
+      background: linear-gradient(135deg, #8b5cf6, #a855f7);
+    }
+    .premium-badge {
+      padding: 4px 12px;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-left: 8px;
+    }
+
+    .main {
+      flex: 1;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+
+    .page-header {
+      margin-bottom: 32px;
+    }
+    .page-title {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #f97316, #fb923c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .page-subtitle {
+      font-size: 16px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .premium-notice {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(59, 130, 246, 0.2));
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+    .premium-notice h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: #c4b5fd;
+    }
+    .premium-notice p {
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 16px;
+    }
+    .premium-notice .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+      border-radius: 10px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+    .premium-notice .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(139, 92, 246, 0.4);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #f97316, #fb923c);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .links-table {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+      overflow-x: auto;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .table th,
+    .table td {
+      padding: 16px;
+      text-align: left;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .table th {
+      font-weight: 700;
+      color: rgba(255,255,255,0.8);
+      font-size: 14px;
+    }
+
+    .table td {
+      color: rgba(255,255,255,0.7);
+      font-size: 14px;
+    }
+
+    .table tr:hover {
+      background: rgba(255,255,255,0.02);
+    }
+
+    .link-url {
+      max-width: 300px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .btn-small {
+      padding: 6px 12px;
+      background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 8px;
+      color: #fff;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+      margin-right: 8px;
+    }
+
+    .btn-small:hover {
+      background: rgba(255,255,255,0.15);
+    }
+
+    .add-link-form {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 32px;
+      backdrop-filter: blur(10px);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 14px;
+      font-family: inherit;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #f97316;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .form-submit {
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #f97316, #fb923c);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(249, 115, 22, 0.4);
+    }
+
+    @media (max-width: 768px) {
+      .main {
+        padding: 24px 16px;
+      }
+      .page-title {
+        font-size: 28px;
+        flex-direction: column;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+      .table {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a href="/" class="logo">
+      <div class="logo-icon">🛍️</div>
+      <div class="logo-text">
+        <h1>제휴 링크 관리</h1>
+        <p>프리미엄 도구</p>
+      </div>
+    </a>
+    <div class="header-actions">
+      <a href="/" class="action-btn">🏠 홈</a>
+      <a href="/pricing.html" class="action-btn primary">프리미엄 시작</a>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="page-header">
+      <h1 class="page-title">
+        제휴 링크 관리 시스템
+        <span class="premium-badge">프리미엄</span>
+      </h1>
+      <p class="page-subtitle">링크 클릭 추적과 수익 분석으로 제휴 마케팅을 최적화하세요</p>
+    </div>
+
+    <div class="premium-notice">
+      <h3>✨ 프리미엄 기능입니다</h3>
+      <p>이 도구는 프리미엄 플랜에서만 사용할 수 있습니다. 무료로 시작하고 필요할 때 업그레이드하세요.</p>
+      <a href="/pricing.html" class="btn">프리미엄 플랜 보기</a>
+    </div>
+
+    <!-- 통계 -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">총 링크 수</div>
+        <div class="stat-value">47</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">이번 달 클릭</div>
+        <div class="stat-value">1,247</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">이번 달 수익</div>
+        <div class="stat-value">₩127,500</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">전환율</div>
+        <div class="stat-value">3.2%</div>
+      </div>
+    </div>
+
+    <!-- 링크 추가 -->
+    <div class="add-link-form">
+      <h3 style="margin-bottom: 16px; font-size: 20px;">새 링크 추가</h3>
+      <form id="addLinkForm">
+        <div class="form-row">
+          <input 
+            type="url" 
+            id="linkUrl" 
+            class="form-input" 
+            placeholder="제휴 링크 URL 입력"
+            required
+          />
+          <input 
+            type="text" 
+            id="linkName" 
+            class="form-input" 
+            placeholder="링크 이름 (선택)"
+          />
+        </div>
+        <button type="submit" class="form-submit">➕ 링크 추가</button>
+      </form>
+    </div>
+
+    <!-- 링크 목록 -->
+    <div class="links-table">
+      <h3 style="margin-bottom: 24px; font-size: 20px;">링크 목록</h3>
+      <table class="table">
+        <thead>
+          <tr>
+            <th>링크 이름</th>
+            <th>URL</th>
+            <th>클릭 수</th>
+            <th>수익</th>
+            <th>전환율</th>
+            <th>작업</th>
+          </tr>
+        </thead>
+        <tbody id="linksTableBody">
+          <tr>
+            <td>다이어트 식단 상품</td>
+            <td class="link-url">https://coupa.ng/abc123</td>
+            <td>342</td>
+            <td>₩12,500</td>
+            <td>3.8%</td>
+            <td>
+              <button class="btn-small" onclick="copyLink(this)">복사</button>
+              <button class="btn-small" onclick="viewStats(this)">통계</button>
+            </td>
+          </tr>
+          <tr>
+            <td>운동용품 추천</td>
+            <td class="link-url">https://coupa.ng/def456</td>
+            <td>289</td>
+            <td>₩8,900</td>
+            <td>3.1%</td>
+            <td>
+              <button class="btn-small" onclick="copyLink(this)">복사</button>
+              <button class="btn-small" onclick="viewStats(this)">통계</button>
+            </td>
+          </tr>
+          <tr>
+            <td>건강식품 세트</td>
+            <td class="link-url">https://coupa.ng/ghi789</td>
+            <td>156</td>
+            <td>₩6,200</td>
+            <td>4.0%</td>
+            <td>
+              <button class="btn-small" onclick="copyLink(this)">복사</button>
+              <button class="btn-small" onclick="viewStats(this)">통계</button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('addLinkForm');
+    const tableBody = document.getElementById('linksTableBody');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const url = document.getElementById('linkUrl').value;
+      const name = document.getElementById('linkName').value || '새 링크';
+      
+      const row = document.createElement('tr');
+      row.innerHTML = `
+        <td>${name}</td>
+        <td class="link-url">${url}</td>
+        <td>0</td>
+        <td>₩0</td>
+        <td>0%</td>
+        <td>
+          <button class="btn-small" onclick="copyLink(this)">복사</button>
+          <button class="btn-small" onclick="viewStats(this)">통계</button>
+        </td>
+      `;
+      tableBody.insertBefore(row, tableBody.firstChild);
+      
+      form.reset();
+      alert('링크가 추가되었습니다! (프리미엄 플랜에서 실제 추적 시작)');
+    });
+
+    function copyLink(btn) {
+      const url = btn.closest('tr').querySelector('.link-url').textContent;
+      navigator.clipboard.writeText(url).then(() => {
+        alert('링크가 복사되었습니다!');
+      });
+    }
+
+    function viewStats(btn) {
+      alert('상세 통계는 프리미엄 플랜에서 확인할 수 있습니다.');
+    }
+  </script>
+</body>
+</html>

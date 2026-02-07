@@ -25,6 +25,34 @@
     {
       "source": "/policy",
       "destination": "/policy.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/pricing",
+      "destination": "/pricing.html"
+    },
+    {
+      "source": "/ai-blog-writer",
+      "destination": "/ai-blog-writer.html"
+    },
+    {
+      "source": "/keyword-analytics",
+      "destination": "/keyword-analytics.html"
+    },
+    {
+      "source": "/analytics-dashboard",
+      "destination": "/analytics-dashboard.html"
+    },
+    {
+      "source": "/auto-posting",
+      "destination": "/auto-posting.html"
+    },
+    {
+      "source": "/affiliate-manager",
+      "destination": "/affiliate-manager.html"
     }
   ],
   "headers": [

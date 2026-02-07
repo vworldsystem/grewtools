@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>블로그 성과 분석 대시보드 (프리미엄) — GrewTools</title>
+  <meta name="description" content="네이버와 구글 통합 분석, 수익 추적, 콘텐츠 성과 분석까지. 블로그 성과를 한눈에 확인하세요." />
+  <meta name="keywords" content="블로그 분석, 성과 대시보드, 블로그 통계, 수익 분석, 프리미엄 도구" />
+  <meta name="author" content="GrewTools" />
+  <link rel="canonical" href="https://grewtools.com/analytics-dashboard.html" />
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://grewtools.com/analytics-dashboard.html" />
+  <meta property="og:title" content="블로그 성과 분석 대시보드 (프리미엄) — GrewTools" />
+  <meta property="og:description" content="네이버와 구글 통합 분석, 수익 추적, 콘텐츠 성과 분석까지. 블로그 성과를 한눈에 확인하세요." />
+  <meta property="og:image" content="https://grewtools.com/assets/og-default.jpg" />
+  <meta property="og:site_name" content="GrewTools" />
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="블로그 성과 분석 대시보드 (프리미엄)" />
+  <meta name="twitter:description" content="네이버와 구글 통합 분석, 수익 추적, 콘텐츠 성과 분석까지. 블로그 성과를 한눈에 확인하세요." />
+  <meta name="twitter:image" content="https://grewtools.com/assets/og-default.jpg" />
+  
+  <link rel="icon" href="/assets/favicon.ico" />
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', Roboto, sans-serif;
+      background: #0f0f1a;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      background: rgba(0,0,0,0.4);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #22c55e, #10b981);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 20px rgba(34, 197, 94, 0.3);
+    }
+    .logo-text h1 { font-size: 18px; font-weight: 700; }
+    .logo-text p { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+    }
+    .action-btn {
+      padding: 10px 20px;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .action-btn:hover { background: rgba(255,255,255,0.2); }
+    .action-btn.primary {
+      background: linear-gradient(135deg, #8b5cf6, #a855f7);
+    }
+    .premium-badge {
+      padding: 4px 12px;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-left: 8px;
+    }
+
+    .main {
+      flex: 1;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+
+    .page-header {
+      margin-bottom: 32px;
+    }
+    .page-title {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #22c55e, #10b981);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .page-subtitle {
+      font-size: 16px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .premium-notice {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(59, 130, 246, 0.2));
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+    .premium-notice h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: #c4b5fd;
+    }
+    .premium-notice p {
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 16px;
+    }
+    .premium-notice .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+      border-radius: 10px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+    .premium-notice .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(139, 92, 246, 0.4);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .stat-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+    }
+
+    .stat-label {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 8px;
+    }
+
+    .stat-value {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      background: linear-gradient(135deg, #a78bfa, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stat-change {
+      font-size: 14px;
+      color: #22c55e;
+    }
+
+    .stat-change.negative {
+      color: #ef4444;
+    }
+
+    .chart-container {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 32px;
+      backdrop-filter: blur(10px);
+    }
+
+    .chart-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 24px;
+    }
+
+    .chart-placeholder {
+      height: 300px;
+      background: rgba(0,0,0,0.2);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.4);
+    }
+
+    .content-list {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+    }
+
+    .content-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .content-item:last-child {
+      border-bottom: none;
+    }
+
+    .content-title {
+      font-weight: 600;
+      flex: 1;
+      margin-right: 16px;
+    }
+
+    .content-stats {
+      display: flex;
+      gap: 24px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    @media (max-width: 768px) {
+      .main {
+        padding: 24px 16px;
+      }
+      .page-title {
+        font-size: 28px;
+        flex-direction: column;
+      }
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .content-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .content-stats {
+        width: 100%;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a href="/" class="logo">
+      <div class="logo-icon">📈</div>
+      <div class="logo-text">
+        <h1>성과 분석</h1>
+        <p>프리미엄 도구</p>
+      </div>
+    </a>
+    <div class="header-actions">
+      <a href="/" class="action-btn">🏠 홈</a>
+      <a href="/pricing.html" class="action-btn primary">프리미엄 시작</a>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="page-header">
+      <h1 class="page-title">
+        블로그 성과 분석 대시보드
+        <span class="premium-badge">프리미엄</span>
+      </h1>
+      <p class="page-subtitle">네이버와 구글 통합 분석으로 블로그 성과를 한눈에 확인하세요</p>
+    </div>
+
+    <div class="premium-notice">
+      <h3>✨ 프리미엄 기능입니다</h3>
+      <p>이 도구는 프리미엄 플랜에서만 사용할 수 있습니다. 무료로 시작하고 필요할 때 업그레이드하세요.</p>
+      <a href="/pricing.html" class="btn">프리미엄 플랜 보기</a>
+    </div>
+
+    <!-- 통계 카드 -->
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-label">월간 방문자</div>
+        <div class="stat-value">12,847</div>
+        <div class="stat-change">+15.3% 전월 대비</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">페이지뷰</div>
+        <div class="stat-value">28,432</div>
+        <div class="stat-change">+22.1% 전월 대비</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">평균 체류시간</div>
+        <div class="stat-value">3:24</div>
+        <div class="stat-change">+8.5% 전월 대비</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">이번 달 수익</div>
+        <div class="stat-value">₩127,500</div>
+        <div class="stat-change">+18.7% 전월 대비</div>
+      </div>
+    </div>
+
+    <!-- 트래픽 차트 -->
+    <div class="chart-container">
+      <div class="chart-title">월간 트래픽 추이</div>
+      <div class="chart-placeholder">
+        📊 차트 영역 (프리미엄 플랜에서 실제 데이터 표시)
+      </div>
+    </div>
+
+    <!-- 수익 차트 -->
+    <div class="chart-container">
+      <div class="chart-title">수익 추이</div>
+      <div class="chart-placeholder">
+        💰 수익 차트 (애드센스 + 제휴 수익 통합)
+      </div>
+    </div>
+
+    <!-- 인기 콘텐츠 -->
+    <div class="content-list">
+      <div class="chart-title" style="margin-bottom: 24px;">인기 콘텐츠 TOP 5</div>
+      <div class="content-item">
+        <div class="content-title">다이어트 식단 7일 완벽 가이드</div>
+        <div class="content-stats">
+          <span>👁️ 3,247</span>
+          <span>💰 ₩12,500</span>
+        </div>
+      </div>
+      <div class="content-item">
+        <div class="content-title">쿠팡 파트너스로 월 100만원 버는 방법</div>
+        <div class="content-stats">
+          <span>👁️ 2,891</span>
+          <span>💰 ₩8,900</span>
+        </div>
+      </div>
+      <div class="content-item">
+        <div class="content-title">네이버 블로그 SEO 최적화 완벽 가이드</div>
+        <div class="content-stats">
+          <span>👁️ 2,456</span>
+          <span>💰 ₩6,200</span>
+        </div>
+      </div>
+      <div class="content-item">
+        <div class="content-title">애드센스 승인 받는 확실한 방법</div>
+        <div class="content-stats">
+          <span>👁️ 2,134</span>
+          <span>💰 ₩5,800</span>
+        </div>
+      </div>
+      <div class="content-item">
+        <div class="content-title">GrewTools 활용법 - 작업 시간 50% 단축</div>
+        <div class="content-stats">
+          <span>👁️ 1,987</span>
+          <span>💰 ₩4,500</span>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

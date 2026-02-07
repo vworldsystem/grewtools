@@ -5,11 +5,63 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GrewTools — AI 블로거를 위한 도구 허브</title>
   <meta name="description" content="HTML 미리보기, 글자수 세기, 썸네일 생성, 이미지 압축까지. 블로그 수익화에 필요한 모든 도구를 한 곳에서." />
+  <meta name="keywords" content="블로그 도구, HTML 미리보기, 글자수 세기, 썸네일 생성, 이미지 압축, 블로그 수익화, AI 블로거, 네이버 블로그 도구" />
+  <meta name="author" content="GrewTools" />
+  <link rel="canonical" href="https://grewtools.com/" />
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://grewtools.com/" />
   <meta property="og:title" content="GrewTools — AI 블로거를 위한 도구 허브" />
   <meta property="og:description" content="블로그 수익화에 필요한 모든 도구를 한 곳에서" />
+  <meta property="og:image" content="https://grewtools.com/assets/og-default.jpg" />
+  <meta property="og:site_name" content="GrewTools" />
+  <meta property="og:locale" content="ko_KR" />
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:url" content="https://grewtools.com/" />
+  <meta name="twitter:title" content="GrewTools — AI 블로거를 위한 도구 허브" />
+  <meta name="twitter:description" content="블로그 수익화에 필요한 모든 도구를 한 곳에서" />
+  <meta name="twitter:image" content="https://grewtools.com/assets/og-default.jpg" />
+  
+  <!-- Site Verification -->
   <meta name="naver-site-verification" content="0e3cc758e03375f67c230ce6313b8e235e278eee" />
   <meta name="google-site-verification" content="vXyjJl5uE1f-1EvyrP7f7GYbE9ZkmCJDcm44fpu3Eng" />
+  
   <link rel="icon" href="/assets/favicon.ico" />
+  
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "GrewTools",
+    "url": "https://grewtools.com",
+    "logo": "https://grewtools.com/assets/favicon.ico",
+    "description": "AI 블로거를 위한 올인원 도구 허브",
+    "sameAs": [],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "email": "grewtools@gmail.com",
+      "contactType": "customer service"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "GrewTools",
+    "url": "https://grewtools.com",
+    "description": "HTML 미리보기, 글자수 세기, 썸네일 생성, 이미지 압축까지. 블로그 수익화에 필요한 모든 도구를 한 곳에서.",
+    "potentialAction": {
+      "@type": "SearchAction",
+      "target": "https://grewtools.com/blog.html?search={search_term_string}",
+      "query-input": "required name=search_term_string"
+    }
+  }
+  </script>
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     
@@ -387,6 +439,61 @@
     }
     .tool-card:hover .tool-link { gap: 12px; }
 
+    /* About 섹션 */
+    .about-section {
+      padding: 80px 24px;
+    }
+    .about-content {
+      max-width: 800px;
+      margin: 0 auto;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 24px;
+      padding: 48px 40px;
+      backdrop-filter: blur(10px);
+    }
+    .about-text h3 {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 32px 0 16px;
+      color: #c4b5fd;
+    }
+    .about-text h3:first-child {
+      margin-top: 0;
+    }
+    .about-text p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.8;
+      margin-bottom: 24px;
+    }
+    .about-text ul {
+      list-style: none;
+      margin: 24px 0;
+    }
+    .about-text li {
+      padding: 12px 0 12px 32px;
+      position: relative;
+      font-size: 16px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.7;
+    }
+    .about-text li:before {
+      content: "→";
+      position: absolute;
+      left: 0;
+      color: #8b5cf6;
+      font-weight: 700;
+    }
+    @media (max-width: 768px) {
+      .about-content {
+        padding: 32px 24px;
+      }
+      .about-text h3 {
+        font-size: 20px;
+      }
+    }
+
     /* 특징 섹션 */
     .features-section {
       padding: 80px 24px;
@@ -597,6 +704,7 @@
           <a href="#tools" class="nav-link">도구</a>
           <a href="#features" class="nav-link">특징</a>
           <a href="/blog.html" class="nav-link">블로그</a>
+          <a href="/pricing.html" class="nav-link">요금제</a>
           <a href="#tools" class="nav-cta">무료 시작하기</a>
         </div>
       </div>
@@ -621,7 +729,7 @@
         <a href="#tools" class="btn-primary">
           무료로 시작하기 →
         </a>
-        <a href="#features" class="btn-secondary">더 알아보기</a>
+        <a href="/pricing.html" class="btn-secondary">프리미엄 보기</a>
       </div>
       <div class="stats">
         <div class="stat">
@@ -699,6 +807,91 @@
     </div>
   </section>
 
+  <!-- 프리미엄 도구 섹션 -->
+  <section class="tools-section" id="premium-tools">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">Premium Tools</span>
+        <h2>프리미엄 도구</h2>
+        <p>블로그 수익화를 극대화하는 고급 기능들</p>
+      </div>
+      <div class="tools-grid">
+        <a href="/ai-blog-writer.html" class="tool-card fade-in">
+          <div class="tool-badge" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">⭐ 프리미엄</div>
+          <div class="tool-icon blue">🤖</div>
+          <h3>AI 블로그 글 자동 생성</h3>
+          <p>SEO 최적화된 블로그 글을 AI가 자동으로 작성합니다</p>
+          <span class="tool-link">프리미엄 시작 →</span>
+        </a>
+
+        <a href="/keyword-analytics.html" class="tool-card fade-in">
+          <div class="tool-badge" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">⭐ 프리미엄</div>
+          <div class="tool-icon yellow">📊</div>
+          <h3>키워드 분석 도구</h3>
+          <p>경쟁도, 검색량, 수익성까지 한눈에 분석</p>
+          <span class="tool-link">프리미엄 시작 →</span>
+        </a>
+
+        <a href="/analytics-dashboard.html" class="tool-card fade-in">
+          <div class="tool-badge" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">⭐ 프리미엄</div>
+          <div class="tool-icon green">📈</div>
+          <h3>성과 분석 대시보드</h3>
+          <p>네이버/구글 통합 분석과 수익 추적</p>
+          <span class="tool-link">프리미엄 시작 →</span>
+        </a>
+
+        <a href="/auto-posting.html" class="tool-card fade-in">
+          <div class="tool-badge" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">⭐ 프리미엄</div>
+          <div class="tool-icon purple">🚀</div>
+          <h3>포스팅 자동화</h3>
+          <p>여러 플랫폼에 동시 발행, 예약 발행</p>
+          <span class="tool-link">프리미엄 시작 →</span>
+        </a>
+
+        <a href="/affiliate-manager.html" class="tool-card fade-in">
+          <div class="tool-badge" style="background: linear-gradient(135deg, #f59e0b, #fbbf24);">⭐ 프리미엄</div>
+          <div class="tool-icon orange">🛍️</div>
+          <h3>제휴 링크 관리</h3>
+          <p>링크 클릭 추적과 수익 분석 시스템</p>
+          <span class="tool-link">프리미엄 시작 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- About 섹션 -->
+  <section class="about-section" id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-label">About Us</span>
+        <h2>GrewTools에 대해</h2>
+        <p>AI 블로거를 위한 도구 허브를 만드는 우리의 이야기</p>
+      </div>
+      <div class="about-content">
+        <div class="about-text">
+          <h3>우리의 미션</h3>
+          <p>
+            GrewTools는 블로거들이 더 쉽고 효율적으로 콘텐츠를 만들고 수익화할 수 있도록 돕는 것을 목표로 합니다. 
+            복잡한 도구나 비싼 구독료 없이, 누구나 무료로 사용할 수 있는 실용적인 도구들을 제공합니다.
+          </p>
+          <h3>제공하는 가치</h3>
+          <p>
+            우리는 블로거들이 HTML 코드를 테스트하고, 글자수를 확인하며, 썸네일을 만들고, 이미지를 최적화하는 
+            모든 과정을 한 곳에서 처리할 수 있도록 합니다. 이를 통해 블로그 작업 시간을 크게 단축하고, 
+            더 나은 콘텐츠에 집중할 수 있게 합니다.
+          </p>
+          <h3>운영 원칙</h3>
+          <ul>
+            <li><strong>무료 제공:</strong> 모든 핵심 기능을 무료로 제공합니다</li>
+            <li><strong>사용자 중심:</strong> 사용자 경험을 최우선으로 고려합니다</li>
+            <li><strong>지속적 개선:</strong> 사용자 피드백을 바탕으로 지속적으로 개선합니다</li>
+            <li><strong>프라이버시 보호:</strong> 모든 처리는 브라우저에서 로컬로 실행되어 데이터가 서버로 전송되지 않습니다</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- 특징 섹션 -->
   <section class="features-section" id="features">
     <div class="container">
@@ -758,8 +951,8 @@
       <div class="cta-box">
         <h2>지금 바로 시작하세요</h2>
         <p>가입 없이 바로 사용 가능합니다</p>
-        <a href="#tools" class="btn-primary">
-          무료로 시작하기 →
+        <a href="/pricing.html" class="btn-primary">
+          프리미엄 시작하기 →
         </a>
       </div>
     </div>
@@ -791,8 +984,8 @@
             <h4>지원</h4>
             <div class="footer-links">
               <a href="/policy.html" class="footer-link">이용약관</a>
-              <a href="/privacy.html" class="footer-link">개인정보처리방침</a>
-              <a href="mailto:contact@grewtools.com" class="footer-link">문의하기</a>
+              <a href="/policy.html" class="footer-link">개인정보처리방침</a>
+              <a href="/contact.html" class="footer-link">문의하기</a>
             </div>
           </div>
           <div class="footer-section">

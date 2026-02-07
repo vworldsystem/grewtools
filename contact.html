@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>문의하기 — GrewTools</title>
+  <meta name="description" content="GrewTools에 문의하기. 문의사항, 제안, 버그 리포트를 보내주세요." />
+  <meta name="keywords" content="문의하기, 고객지원, 문의, 연락처, GrewTools 문의" />
+  <meta name="author" content="GrewTools" />
+  <link rel="canonical" href="https://grewtools.com/contact.html" />
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://grewtools.com/contact.html" />
+  <meta property="og:title" content="문의하기 — GrewTools" />
+  <meta property="og:description" content="GrewTools에 문의하기. 문의사항, 제안, 버그 리포트를 보내주세요." />
+  <meta property="og:image" content="https://grewtools.com/assets/og-default.jpg" />
+  <meta property="og:site_name" content="GrewTools" />
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="문의하기 — GrewTools" />
+  <meta name="twitter:description" content="GrewTools에 문의하기. 문의사항, 제안, 버그 리포트를 보내주세요." />
+  <meta name="twitter:image" content="https://grewtools.com/assets/og-default.jpg" />
+  
+  <link rel="icon" href="/assets/favicon.ico" />
+  
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "문의하기",
+    "url": "https://grewtools.com/contact.html",
+    "mainEntity": {
+      "@type": "Organization",
+      "name": "GrewTools",
+      "email": "grewtools@gmail.com"
+    }
+  }
+  </script>
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', Roboto, sans-serif;
+      background: #0a0a1a;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 배경 효과 */
+    .bg-glow {
+      position: fixed;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      filter: blur(140px);
+      opacity: 0.25;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .bg-glow-1 { 
+      top: -150px; 
+      left: 10%; 
+      background: linear-gradient(135deg, #8b5cf6, #a855f7);
+      animation: float 20s infinite ease-in-out;
+    }
+    .bg-glow-2 { 
+      bottom: -150px; 
+      right: 10%; 
+      background: linear-gradient(135deg, #3b82f6, #22d3ee);
+      animation: float 25s infinite ease-in-out reverse;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      33% { transform: translate(30px, -30px) scale(1.1); }
+      66% { transform: translate(-30px, 30px) scale(0.9); }
+    }
+
+    /* 헤더 */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 24px;
+      background: rgba(0,0,0,0.4);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      position: relative;
+      z-index: 1;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #8b5cf6, #a855f7);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+    }
+    .logo-text h1 { font-size: 18px; font-weight: 700; }
+    .logo-text p { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+    }
+    .action-btn {
+      padding: 10px 20px;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .action-btn:hover { background: rgba(255,255,255,0.2); }
+    .action-btn.primary {
+      background: linear-gradient(135deg, #8b5cf6, #a855f7);
+    }
+
+    /* 메인 */
+    .main {
+      flex: 1;
+      max-width: 800px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 60px 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .page-title {
+      font-size: 42px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #a78bfa, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .page-subtitle {
+      font-size: 18px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* 폼 */
+    .contact-form {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 48px;
+      backdrop-filter: blur(10px);
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .form-input,
+    .form-textarea {
+      width: 100%;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 16px;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      outline: none;
+      border-color: #8b5cf6;
+      background: rgba(255,255,255,0.08);
+      box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+    }
+
+    .form-textarea {
+      min-height: 150px;
+      resize: vertical;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 8px 32px rgba(139, 92, 246, 0.3);
+    }
+
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 48px rgba(139, 92, 246, 0.4);
+    }
+
+    .form-submit:active {
+      transform: translateY(0);
+    }
+
+    .form-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* 메시지 */
+    .form-message {
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      text-align: center;
+      font-weight: 600;
+      display: none;
+    }
+
+    .form-message.success {
+      background: rgba(34, 197, 94, 0.2);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      color: #86efac;
+      display: block;
+    }
+
+    .form-message.error {
+      background: rgba(239, 68, 68, 0.2);
+      border: 1px solid rgba(239, 68, 68, 0.3);
+      color: #fca5a5;
+      display: block;
+    }
+
+    /* 반응형 */
+    @media (max-width: 768px) {
+      .main {
+        padding: 40px 20px;
+      }
+      .page-title {
+        font-size: 32px;
+      }
+      .contact-form {
+        padding: 32px 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- 헤더 -->
+  <header class="header">
+    <a href="/" class="logo">
+      <div class="logo-icon">✨</div>
+      <div class="logo-text">
+        <h1>GrewTools</h1>
+        <p>AI 블로거 도구 허브</p>
+      </div>
+    </a>
+    <div class="header-actions">
+      <a href="/" class="action-btn">🏠 홈</a>
+    </div>
+  </header>
+
+  <!-- 메인 -->
+  <main class="main">
+    <div class="page-header">
+      <h1 class="page-title">문의하기</h1>
+      <p class="page-subtitle">문의사항, 제안, 버그 리포트를 보내주세요. 빠르게 답변드리겠습니다.</p>
+    </div>
+
+    <form class="contact-form" id="contactForm" action="https://formsubmit.co/grewtools@gmail.com" method="POST">
+      <!-- FormSubmit 설정 -->
+      <input type="hidden" name="_subject" value="GrewTools 문의">
+      <input type="hidden" name="_captcha" value="false">
+      <input type="hidden" name="_next" value="https://grewtools.com/contact.html?success=true">
+      <input type="hidden" name="_template" value="box">
+      
+      <div class="form-message" id="formMessage"></div>
+
+      <div class="form-group">
+        <label for="name" class="form-label">이름 *</label>
+        <input 
+          type="text" 
+          id="name" 
+          name="name" 
+          class="form-input" 
+          placeholder="홍길동"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="email" class="form-label">이메일 *</label>
+        <input 
+          type="email" 
+          id="email" 
+          name="email" 
+          class="form-input" 
+          placeholder="your@email.com"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="subject" class="form-label">제목 *</label>
+        <input 
+          type="text" 
+          id="subject" 
+          name="subject" 
+          class="form-input" 
+          placeholder="문의 제목을 입력하세요"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="message" class="form-label">메시지 *</label>
+        <textarea 
+          id="message" 
+          name="message" 
+          class="form-textarea" 
+          placeholder="문의 내용을 자세히 입력해주세요..."
+          required
+        ></textarea>
+      </div>
+
+      <button type="submit" class="form-submit" id="submitBtn">
+        📧 메시지 보내기
+      </button>
+    </form>
+  </main>
+
+  <script>
+    const form = document.getElementById('contactForm');
+    const messageDiv = document.getElementById('formMessage');
+    const submitBtn = document.getElementById('submitBtn');
+
+    // URL 파라미터 확인 (성공 메시지)
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get('success') === 'true') {
+      messageDiv.textContent = '✅ 메시지가 성공적으로 전송되었습니다! 빠른 시일 내에 답변드리겠습니다.';
+      messageDiv.classList.add('success');
+      setTimeout(() => {
+        window.history.replaceState({}, document.title, window.location.pathname);
+      }, 5000);
+    }
+
+    // 폼 제출 처리
+    form.addEventListener('submit', function(e) {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const subject = document.getElementById('subject').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      // 기본 유효성 검사
+      if (!name || !email || !subject || !message) {
+        e.preventDefault();
+        messageDiv.textContent = '❌ 모든 필드를 입력해주세요.';
+        messageDiv.classList.remove('success');
+        messageDiv.classList.add('error');
+        return;
+      }
+
+      // 이메일 형식 검사
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        e.preventDefault();
+        messageDiv.textContent = '❌ 올바른 이메일 주소를 입력해주세요.';
+        messageDiv.classList.remove('success');
+        messageDiv.classList.add('error');
+        return;
+      }
+
+      // 제출 버튼 비활성화
+      submitBtn.disabled = true;
+      submitBtn.textContent = '전송 중...';
+    });
+  </script>
+</body>
+</html>

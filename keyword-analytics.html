@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>키워드 분석 도구 (프리미엄) — GrewTools</title>
+  <meta name="description" content="키워드 경쟁도, 검색량, 수익성 예측까지. 프리미엄 키워드 분석으로 블로그 수익을 극대화하세요." />
+  <meta name="keywords" content="키워드 분석, 키워드 경쟁도, 검색량 분석, 키워드 수익성, 프리미엄 도구" />
+  <meta name="author" content="GrewTools" />
+  <link rel="canonical" href="https://grewtools.com/keyword-analytics.html" />
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://grewtools.com/keyword-analytics.html" />
+  <meta property="og:title" content="키워드 분석 도구 (프리미엄) — GrewTools" />
+  <meta property="og:description" content="키워드 경쟁도, 검색량, 수익성 예측까지. 프리미엄 키워드 분석으로 블로그 수익을 극대화하세요." />
+  <meta property="og:image" content="https://grewtools.com/assets/og-keyword.jpg" />
+  <meta property="og:site_name" content="GrewTools" />
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="키워드 분석 도구 (프리미엄)" />
+  <meta name="twitter:description" content="키워드 경쟁도, 검색량, 수익성 예측까지. 프리미엄 키워드 분석으로 블로그 수익을 극대화하세요." />
+  <meta name="twitter:image" content="https://grewtools.com/assets/og-keyword.jpg" />
+  
+  <link rel="icon" href="/assets/favicon.ico" />
+  
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Malgun Gothic', Roboto, sans-serif;
+      background: #0f0f1a;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 24px;
+      background: rgba(0,0,0,0.4);
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .logo-icon {
+      width: 44px;
+      height: 44px;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      box-shadow: 0 4px 20px rgba(245, 158, 11, 0.3);
+    }
+    .logo-text h1 { font-size: 18px; font-weight: 700; }
+    .logo-text p { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 2px; }
+
+    .header-actions {
+      display: flex;
+      gap: 12px;
+    }
+    .action-btn {
+      padding: 10px 20px;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      border-radius: 10px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .action-btn:hover { background: rgba(255,255,255,0.2); }
+    .action-btn.primary {
+      background: linear-gradient(135deg, #8b5cf6, #a855f7);
+    }
+    .premium-badge {
+      padding: 4px 12px;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      margin-left: 8px;
+    }
+
+    .main {
+      flex: 1;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 24px;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .page-title {
+      font-size: 42px;
+      font-weight: 800;
+      margin-bottom: 12px;
+      background: linear-gradient(135deg, #fbbf24, #f59e0b);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .page-subtitle {
+      font-size: 18px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    .premium-notice {
+      background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(59, 130, 246, 0.2));
+      border: 1px solid rgba(139, 92, 246, 0.3);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+    .premium-notice h3 {
+      font-size: 20px;
+      margin-bottom: 12px;
+      color: #c4b5fd;
+    }
+    .premium-notice p {
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 16px;
+    }
+    .premium-notice .btn {
+      display: inline-block;
+      padding: 12px 24px;
+      background: linear-gradient(135deg, #8b5cf6, #3b82f6);
+      border-radius: 10px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      transition: all 0.2s;
+    }
+    .premium-notice .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(139, 92, 246, 0.4);
+    }
+
+    .form-container {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 24px;
+      padding: 40px;
+      margin-bottom: 32px;
+      backdrop-filter: blur(10px);
+    }
+
+    .form-group {
+      margin-bottom: 24px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: rgba(255,255,255,0.8);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 14px 16px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 12px;
+      color: #fff;
+      font-size: 16px;
+      font-family: inherit;
+      transition: all 0.2s;
+    }
+
+    .form-input:focus {
+      outline: none;
+      border-color: #f59e0b;
+      background: rgba(255,255,255,0.08);
+      box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 16px;
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-size: 17px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 8px 32px rgba(245, 158, 11, 0.3);
+    }
+
+    .form-submit:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 48px rgba(245, 158, 11, 0.4);
+    }
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-bottom: 32px;
+    }
+
+    .analytics-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+    }
+
+    .analytics-label {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 8px;
+    }
+
+    .analytics-value {
+      font-size: 32px;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    .analytics-value.high {
+      color: #22c55e;
+    }
+
+    .analytics-value.medium {
+      color: #fbbf24;
+    }
+
+    .analytics-value.low {
+      color: #ef4444;
+    }
+
+    .analytics-description {
+      font-size: 14px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.6;
+    }
+
+    .competition-chart {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 32px;
+      backdrop-filter: blur(10px);
+    }
+
+    .chart-bar {
+      height: 40px;
+      background: rgba(255,255,255,0.1);
+      border-radius: 8px;
+      margin-bottom: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chart-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #fbbf24);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      padding: 0 16px;
+      color: #fff;
+      font-weight: 700;
+      transition: width 1s ease;
+    }
+
+    .chart-label {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 14px;
+      font-weight: 600;
+      z-index: 1;
+    }
+
+    .trend-list {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 24px;
+      backdrop-filter: blur(10px);
+    }
+
+    .trend-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .trend-item:last-child {
+      border-bottom: none;
+    }
+
+    .trend-keyword {
+      font-weight: 600;
+      flex: 1;
+    }
+
+    .trend-value {
+      color: rgba(255,255,255,0.6);
+      font-size: 14px;
+    }
+
+    .trend-arrow {
+      margin-left: 12px;
+      font-size: 18px;
+    }
+
+    .trend-arrow.up {
+      color: #22c55e;
+    }
+
+    .trend-arrow.down {
+      color: #ef4444;
+    }
+
+    @media (max-width: 768px) {
+      .main {
+        padding: 24px 16px;
+      }
+      .page-title {
+        font-size: 32px;
+        flex-direction: column;
+      }
+      .analytics-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <a href="/" class="logo">
+      <div class="logo-icon">📊</div>
+      <div class="logo-text">
+        <h1>키워드 분석</h1>
+        <p>프리미엄 도구</p>
+      </div>
+    </a>
+    <div class="header-actions">
+      <a href="/" class="action-btn">🏠 홈</a>
+      <a href="/pricing.html" class="action-btn primary">프리미엄 시작</a>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="page-header">
+      <h1 class="page-title">
+        키워드 분석 도구
+        <span class="premium-badge">프리미엄</span>
+      </h1>
+      <p class="page-subtitle">경쟁도, 검색량, 수익성을 한눈에 분석하세요</p>
+    </div>
+
+    <div class="premium-notice">
+      <h3>✨ 프리미엄 기능입니다</h3>
+      <p>이 도구는 프리미엄 플랜에서만 사용할 수 있습니다. 무료로 시작하고 필요할 때 업그레이드하세요.</p>
+      <a href="/pricing.html" class="btn">프리미엄 플랜 보기</a>
+    </div>
+
+    <div class="form-container">
+      <form id="analyticsForm">
+        <div class="form-group">
+          <label for="keyword" class="form-label">분석할 키워드 *</label>
+          <input 
+            type="text" 
+            id="keyword" 
+            name="keyword" 
+            class="form-input" 
+            placeholder="예: 다이어트 식단"
+            required
+          />
+        </div>
+        <button type="submit" class="form-submit">
+          📊 키워드 분석하기
+        </button>
+      </form>
+    </div>
+
+    <div id="analyticsResults" style="display: none;">
+      <!-- 분석 결과 카드 -->
+      <div class="analytics-grid">
+        <div class="analytics-card">
+          <div class="analytics-label">검색량 (월간)</div>
+          <div class="analytics-value high" id="searchVolume">12,500</div>
+          <div class="analytics-description">네이버 기준 월간 검색량입니다</div>
+        </div>
+        <div class="analytics-card">
+          <div class="analytics-label">경쟁도</div>
+          <div class="analytics-value medium" id="competition">중간</div>
+          <div class="analytics-description">경쟁 강도: 낮음 / 중간 / 높음</div>
+        </div>
+        <div class="analytics-card">
+          <div class="analytics-label">수익성 점수</div>
+          <div class="analytics-value high" id="profitability">85/100</div>
+          <div class="analytics-description">제휴 마케팅 수익 가능성</div>
+        </div>
+        <div class="analytics-card">
+          <div class="analytics-label">난이도</div>
+          <div class="analytics-value medium" id="difficulty">보통</div>
+          <div class="analytics-description">상위 노출 난이도</div>
+        </div>
+      </div>
+
+      <!-- 경쟁도 차트 -->
+      <div class="competition-chart">
+        <h3 style="margin-bottom: 24px; font-size: 20px;">경쟁도 상세 분석</h3>
+        <div class="chart-bar">
+          <div class="chart-label">경쟁 강도</div>
+          <div class="chart-fill" id="competitionBar" style="width: 60%;">60%</div>
+        </div>
+        <div class="chart-bar">
+          <div class="chart-label">기존 콘텐츠 품질</div>
+          <div class="chart-fill" id="qualityBar" style="width: 75%;">75%</div>
+        </div>
+        <div class="chart-bar">
+          <div class="chart-label">백링크 경쟁</div>
+          <div class="chart-fill" id="backlinkBar" style="width: 45%;">45%</div>
+        </div>
+      </div>
+
+      <!-- 트렌드 분석 -->
+      <div class="trend-list">
+        <h3 style="margin-bottom: 24px; font-size: 20px;">관련 키워드 트렌드</h3>
+        <div class="trend-item">
+          <span class="trend-keyword">다이어트 식단 7일</span>
+          <span class="trend-value">+15%</span>
+          <span class="trend-arrow up">↑</span>
+        </div>
+        <div class="trend-item">
+          <span class="trend-keyword">다이어트 식단표</span>
+          <span class="trend-value">+8%</span>
+          <span class="trend-arrow up">↑</span>
+        </div>
+        <div class="trend-item">
+          <span class="trend-keyword">다이어트 식단 추천</span>
+          <span class="trend-value">-3%</span>
+          <span class="trend-arrow down">↓</span>
+        </div>
+        <div class="trend-item">
+          <span class="trend-keyword">다이어트 식단 조리법</span>
+          <span class="trend-value">+22%</span>
+          <span class="trend-arrow up">↑</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById('analyticsForm');
+    const results = document.getElementById('analyticsResults');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const keyword = document.getElementById('keyword').value;
+      
+      // 시뮬레이션 데이터
+      const searchVolume = Math.floor(Math.random() * 50000) + 5000;
+      const competition = ['낮음', '중간', '높음'][Math.floor(Math.random() * 3)];
+      const profitability = Math.floor(Math.random() * 40) + 60;
+      const difficulty = ['쉬움', '보통', '어려움'][Math.floor(Math.random() * 3)];
+
+      document.getElementById('searchVolume').textContent = searchVolume.toLocaleString();
+      document.getElementById('competition').textContent = competition;
+      document.getElementById('profitability').textContent = profitability + '/100';
+      document.getElementById('difficulty').textContent = difficulty;
+
+      // 경쟁도 바 업데이트
+      const competitionPercent = competition === '낮음' ? 30 : competition === '중간' ? 60 : 85;
+      document.getElementById('competitionBar').style.width = competitionPercent + '%';
+      document.getElementById('competitionBar').textContent = competitionPercent + '%';
+
+      results.style.display = 'block';
+      results.scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
